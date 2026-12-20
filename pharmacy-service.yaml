@@ -2,6 +2,10 @@ server:
   port: 8081
 
 spring:
+  http:
+    client:
+      connect-timeout: 1s
+      read-timeout: 2s
   datasource:
     url: jdbc:postgresql://localhost:5432/pharmacy_db
     username: ${DB_USERNAME:postgres}
@@ -24,9 +28,38 @@ app:
   hotline: 1900xxxx
 pharmacy:
   vat-rate: 10
+
+
 resilience4j:
   circuitbreaker:
     instances:
       warehouseCB:
         failure-rate-threshold: 50
         wait-duration-in-open-state: 20s
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        permitted-number-of-calls-in-half-open-state: 3
+        automatic-transition-from-open-to-half-open-enabled: true
+        slow-call-duration-threshold: 2s
+        slow-call-rate-threshold: 50
+        register-health-indicator: true
+        ignore-exceptions:
+          - org.springframework.web.client.HttpClientErrorException
+  retry:
+    instances:
+      invoiceRetry:
+        max-attempts: 4
+        wait-duration: 2s
+        retry-exceptions:
+          - java.io.IOException
+          - org.springframework.web.client.ResourceAccessException
+        ignore-exceptions:
+          - io.github.resilience4j.ratelimiter.RequestNotPermitted
+          - org.springframework.web.client.HttpClientErrorException
+  ratelimiter:
+    instances:
+      invoiceRL:
+        limit-for-period: 5
+        limit-refresh-period: 10s
+        timeout-duration: 0s

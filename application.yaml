@@ -11,7 +11,7 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,refresh
+        include: health,info,refresh,circuitbreakers,circuitbreakerevents,retries,retryevents,ratelimiters,ratelimiterevents
   endpoint:
     health:
       show-details: always
