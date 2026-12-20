@@ -16,6 +16,10 @@ spring:
               uri: lb://pharmacy-service
               predicates:
                 - Path=/api/v1/pharmacies/**
+            - id: bill-route
+              uri: lb://pharmacy-service
+              predicates:
+                - Path=/api/v1/bill/**
 
 management:
   endpoints:
