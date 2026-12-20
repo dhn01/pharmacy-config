@@ -1,0 +1,10 @@
+server:
+  port: 8082
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pharmacy_db_2
+
+app:
+  branch-name: Nha Thuoc So 2
+  hotline: 1900yyyy
