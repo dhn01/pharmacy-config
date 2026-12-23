@@ -1,3 +1,9 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    template:
+      default-topic: medicine-stock-events
+
 eureka:
   client:
     service-url:
