@@ -12,7 +12,7 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
         "[spring.json.trusted.packages]": "*"
-        "[spring.json.value.default.type]": com.example.inventoryservice.models.dto.req.OrderEvent
+        "[spring.json.value.default.type]": com.example.inventoryservice.models.dto.request.OrderEvent
         "[spring.json.use.type.headers]": false
   http:
     client:
