@@ -15,7 +15,7 @@ spring:
           json:
             trusted:
               packages: "*"
-      spring.json.value.default.type: com.example.pharmacyservice.models.dto.req.OrderEvent
+      spring.json.value.default.type: com.example.inventoryservice.models.dto.req.OrderEvent
       spring.json.use.type.headers: false
   http:
     client:
