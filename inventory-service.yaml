@@ -11,12 +11,9 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       properties:
-        spring:
-          json:
-            trusted:
-              packages: "*"
-      spring.json.value.default.type: com.example.inventoryservice.models.dto.req.OrderEvent
-      spring.json.use.type.headers: false
+        "[spring.json.trusted.packages]": "*"
+        "[spring.json.value.default.type]": com.example.inventoryservice.models.dto.req.OrderEvent
+        "[spring.json.use.type.headers]": false
   http:
     client:
       connect-timeout: 1s

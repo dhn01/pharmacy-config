@@ -20,9 +20,8 @@ spring:
       value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
       auto-offset-reset: earliest
       properties:
-        spring:
-          json:
-            trusted:
-              packages: "*"
+        "[spring.json.trusted.packages]": "*"
+        "[spring.json.value.default.type]": com.example.inventoryservice.models.dto.req.OrderEvent
+        "[spring.json.use.type.headers]": false
 server:
   port: 8086
