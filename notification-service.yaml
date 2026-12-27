@@ -30,6 +30,6 @@ spring:
       properties:
         "[spring.json.trusted.packages]": "*"
         "[spring.json.use.type.headers]": false
-        "[spring.json.value.default.type]": "com.example.notificationservice.dto.request.OrderEvent"
+        "[spring.json.value.default.type]": "com.example.notificationservice.models.dto.request.OrderEvent"
 server:
   port: 8086
