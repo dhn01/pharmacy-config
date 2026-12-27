@@ -2,12 +2,29 @@ server:
   port: 8081
 
 spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD}
+  cache:
+    redis:
+      time-to-live: 600000
   kafka:
     bootstrap-servers:
       - localhost:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+      acks: all
+      retries: 3
+      batch-size: 16384
+      compression-type: lz4
+      properties:
+        enable.idempotence: true
+        linger.ms: 5
+        delivery.timeout.ms: 30000
+        spring.json.add.type.headers: false
 
   http:
     client:
